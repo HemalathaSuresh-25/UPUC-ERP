@@ -14,6 +14,7 @@ import {
 import { StatCard } from "@/components/ui/stat-card";
 import { AlertItem } from "@/components/ui/alert-item";
 import { cn } from "@/lib/utils";
+import { getDashboardAlerts } from "@/app/actions/dashboard-actions";
 
 export default function DashboardPage() {
     const summaryCards = [
@@ -28,32 +29,30 @@ export default function DashboardPage() {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        import("@/app/actions/dashboard-actions").then((m) => {
-            m.getDashboardAlerts().then((res) => {
-                if (res.success) {
-                    const newAlerts: any[] = [];
-                    res.lowStock?.forEach((item: any) => {
-                        newAlerts.push({
-                            title: "Low Stock Warning",
-                            subtitle: `${item.name} is below ${item.minStock}${item.unit}`,
-                            icon: <AlertTriangle size={18} />,
-                            color: "text-red-500",
-                            bgColor: "bg-red-50"
-                        });
+        getDashboardAlerts().then((res) => {
+            if (res.success) {
+                const newAlerts: any[] = [];
+                res.lowStock?.forEach((item: any) => {
+                    newAlerts.push({
+                        title: "Low Stock Warning",
+                        subtitle: `${item.name} is below ${item.minStock}${item.unit}`,
+                        icon: <AlertTriangle size={18} />,
+                        color: "text-red-500",
+                        bgColor: "bg-red-50"
                     });
-                    res.overdueInvoices?.forEach((inv: any) => {
-                        newAlerts.push({
-                            title: "Overdue Invoice",
-                            subtitle: `${inv.invoiceId} - ${inv.client}`,
-                            icon: <Clock size={18} />,
-                            color: "text-amber-500",
-                            bgColor: "bg-amber-50"
-                        });
+                });
+                res.overdueInvoices?.forEach((inv: any) => {
+                    newAlerts.push({
+                        title: "Overdue Invoice",
+                        subtitle: `${inv.invoiceId} - ${inv.client}`,
+                        icon: <Clock size={18} />,
+                        color: "text-amber-500",
+                        bgColor: "bg-amber-50"
                     });
-                    setLiveAlerts(newAlerts);
-                }
-                setIsLoading(false);
-            });
+                });
+                setLiveAlerts(newAlerts);
+            }
+            setIsLoading(false);
         });
     }, []);
 

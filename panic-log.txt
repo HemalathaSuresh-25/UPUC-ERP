@@ -1,0 +1,15 @@
+---------------------------
+failed to create junction point to ../../../node_modules/better-sqlite3
+
+Caused by:
+- The file exists. (os error 80)
+---------------------------
+failed to create junction point to ../../../node_modules/better-sqlite3
+
+Caused by:
+- The file exists. (os error 80)
+---------------------------
+failed to create junction point to ../../../node_modules/better-sqlite3
+
+Caused by:
+- The file exists. (os error 80)

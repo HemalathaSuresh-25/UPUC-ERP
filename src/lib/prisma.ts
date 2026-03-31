@@ -1,15 +1,15 @@
-// @ts-ignore - Prisma types are generated correctly
 import { PrismaClient } from '@prisma/client';
-import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
+import { PrismaPg } from '@prisma/adapter-pg';
+import pg from 'pg';
 
 const globalForPrisma = globalThis as unknown as {
-    prisma: any | undefined;
+    prisma: PrismaClient | undefined;
 };
 
-const adapter = new PrismaBetterSqlite3({
-    url: "file:dev.db"
-});
+const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+const adapter = new PrismaPg(pool);
 
+// In Prisma 7, direct connections use driver adapters for improved performance and flexibility.
 export const prisma: PrismaClient =
     globalForPrisma.prisma ||
     new PrismaClient({
